@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="col-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">edit Products</h4>
+<!--                    <p class="card-description"> Basic form elements </p>-->
+                    <form class="forms-sample" method="POST" action="{%url 'update_products' product_id=data.id %}"
+                          enctype="multipart/form-data">
+                          {% csrf_token %}
+
+
+                      <div class="form-group">
+                        <label for="exampleSelectGender">Category Name</label>
+                         <select class="form-control" name="Category_Name">
+                           <option value="">Please select a category</option>
+                             {% for i in categories %}
+                                <option value="{{ i.Category_Name }}"
+                                    {% if product.category_name == i.Category_Name %}selected{% endif %}>
+                                    {{ i.Category_Name }}
+                                </option>
+                             {% endfor %}
+                         </select>
+
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleInputName2">Product Name</label>
+                        <input type="text" class="form-control" id="exampleInputName2" placeholder="Product_Name" name="Product_Name" value="{{ data.Product_Name}}">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleInputName3">Price</label>
+                        <input type="text" class="form-control" id="exampleInputName3" placeholder="Price" name="Price" value="{{ data.Price }}">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleInputName4">Upload Image</label>
+                        <input type="file" class="form-control" id="exampleInputName4" placeholder="Upload Image" name="Product_Image" value="Product_Image">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleTextarea1">Description</label>
+                        <textarea class="form-control" id="exampleTextarea1" rows="4" name="Description" value="Description"></textarea>
+                      </div>
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+</body>
+</html>
+{% endblock %}
